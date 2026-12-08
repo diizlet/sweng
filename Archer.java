@@ -14,22 +14,12 @@ public class Archer extends PlayerCharacter {
     }
 
     @Override
-    public int getSkillMaxCooldown() {
-        return 2;
-    }
-
-    @Override
     public String useSkill(GameCharacter target) {
-        if (isSkillOnCooldown()) {
-            return getName() + "의 스킬이 쿨타임 중입니다. (남은 턴: " + getSkillCooldown() + ")";
-        }
-        if (getMagicPoint() < getSkillMpCost()) {
+        if (!canUseSkill()) {
             return "MP가 부족하여 " + getSkillName() + "을(를) 사용할 수 없습니다.";
         }
 
         setMagicPoint(getMagicPoint() - getSkillMpCost());
-        triggerCooldown();
-
         int singleHit = (int) Math.round(getStrength() * 0.9);
         int totalDamage = singleHit * 2;
         target.setHealthPoint(Math.max(0, target.getHealthPoint() - totalDamage));

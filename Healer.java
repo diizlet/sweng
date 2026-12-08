@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class Healer extends PlayerCharacter {
     public Healer(String name) {
         super(name, 100, 80, 10);
@@ -14,24 +16,30 @@ public class Healer extends PlayerCharacter {
     }
 
     @Override
-    public int getSkillMaxCooldown() {
-        return 2;
-    }
-
-    @Override
     public String useSkill(GameCharacter target) {
-        if (isSkillOnCooldown()) {
-            return getName() + "의 스킬이 쿨타임 중입니다. (남은 턴: " + getSkillCooldown() + ")";
-        }
-        if (getMagicPoint() < getSkillMpCost()) {
+        if (!canUseSkill()) {
             return "MP가 부족하여 " + getSkillName() + "을(를) 사용할 수 없습니다.";
         }
 
         setMagicPoint(getMagicPoint() - getSkillMpCost());
-        triggerCooldown();
-
         int healAmount = 40;
         heal(healAmount);
         return getName() + "의 " + getSkillName() + "! 체력을 " + healAmount + " 회복했습니다.";
+    }
+
+    public String usePartyHeal(List<PlayerCharacter> party) {
+        if (!canUseSkill()) {
+            return "MP가 부족하여 " + getSkillName() + "을(를) 사용할 수 없습니다.";
+        }
+
+        setMagicPoint(getMagicPoint() - getSkillMpCost());
+        int healAmount = 10;
+
+        for (PlayerCharacter member : party) {
+            if (!member.isDead()) {
+                member.heal(healAmount);
+            }
+        }
+        return getName() + "의 " + getSkillName() + "! 생존한 모든 파티원의 체력을 " + healAmount + "씩 회복했습니다.";
     }
 }

@@ -31,7 +31,7 @@ public class GamePlayUI
             GameCharacterStatus player = state.getPlayer();
             output.println("Choose an action:");
             output.println("1. Attack");
-            output.println("2. Skill" + (player.isSkillOnCooldown() ? " (cooldown)" : ""));
+            output.println("2. Skill");
             output.println("3. Use potion (" + player.getPotionCount() + " remaining)");
 
             switch (readChoice(1, 3))
@@ -39,12 +39,7 @@ public class GamePlayUI
                 case 1:
                     return GameAction.ATTACK;
                 case 2:
-                    if (!player.isSkillOnCooldown())
-                    {
-                        return GameAction.SKILL;
-                    }
-                    output.println("Skill is on cooldown.");
-                    break;
+                    return GameAction.SKILL;
                 case 3:
                     if (player.getPotionCount() > 0)
                     {
@@ -80,9 +75,10 @@ public class GamePlayUI
     {
         output.println(label + ": " + character.getName());
         output.println("HP: " + character.getHealthPoint() + "/" + character.getMaxHealthPoint());
-        output.println("MP: " + character.getMagicPoint() + "/" + character.getMaxMagicPoint());
-        output.println("Skill cooldown: " + (character.isSkillOnCooldown() ? "Yes" : "No"));
-        output.println("Potions: " + character.getPotionCount());
+        if (character.getMaxMagicPoint() > 0)
+        {
+            output.println("MP: " + character.getMagicPoint() + "/" + character.getMaxMagicPoint());
+        }
     }
 
     private int readChoice(int minimum, int maximum)

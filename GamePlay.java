@@ -29,7 +29,7 @@ public class GamePlay
 
     public static void main(String[] args)
     {
-        GameBackendClient backend = new DemoGameBackendClient();
+        GameBackendClient backend = new RealGameBackendClient();
         GamePlayUI ui = new GamePlayUI(new Scanner(System.in), System.out);
         new GamePlay(backend, ui).run();
     }

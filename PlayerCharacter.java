@@ -2,14 +2,12 @@ public abstract class PlayerCharacter extends GameCharacter implements Skillable
     private final int maxHealthPoint;
     private int magicPoint;
     private final int maxMagicPoint;
-    private int skillCooldown;
 
     public PlayerCharacter(String name, int maxHp, int maxMp, int strength) {
         super(name, maxHp, strength);
         this.maxHealthPoint = maxHp;
         this.magicPoint = maxMp;
         this.maxMagicPoint = maxMp;
-        this.skillCooldown = 0;
     }
 
     public int getMaxHealthPoint() {
@@ -28,26 +26,8 @@ public abstract class PlayerCharacter extends GameCharacter implements Skillable
         return maxMagicPoint;
     }
 
-    public int getSkillCooldown() {
-        return skillCooldown;
-    }
-
-    public boolean isSkillOnCooldown() {
-        return skillCooldown > 0;
-    }
-
     public boolean canUseSkill() {
-        return !isSkillOnCooldown() && magicPoint >= getSkillMpCost();
-    }
-
-    public void triggerCooldown() {
-        this.skillCooldown = getSkillMaxCooldown();
-    }
-
-    public void reduceCooldown() {
-        if (skillCooldown > 0) {
-            skillCooldown--;
-        }
+        return magicPoint >= getSkillMpCost();
     }
 
     public void heal(int amount) {
@@ -67,7 +47,7 @@ public abstract class PlayerCharacter extends GameCharacter implements Skillable
                 magicPoint,
                 maxMagicPoint,
                 getStrength(),
-                isSkillOnCooldown(),
+                false,
                 potionCount
         );
     }
