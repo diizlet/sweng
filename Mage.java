@@ -1,46 +1,37 @@
-public class Mage extends GameCharacter
-{
-    /* data */
-    private int magicPoint;
-
-    public Mage(String n)
-    {
-        super(n);
-        /*
-        setName(n);
-        setHealthPoint(1234); // healthPoint = 1234;
-        setStrength(55);    // strength = 55;
-        */
-        magicPoint = 33;
+public class Mage extends PlayerCharacter {
+    public Mage(String name) {
+        super(name, 90, 100, 10);
     }
 
-    /* methods */
-    public void castSpell(GameCharacter enemy)
-    {
-        System.out.println(getName() + " casts a fireaball!");
-        enemy.setHealthPoint(enemy.getHealthPoint() - magicPoint);
+    @Override
+    public String getSkillName() {
+        return "파이어볼";
     }
 
-    public void printStatus()
-    {
-        super.printStatus();
-        System.out.println("Magic Point: " + magicPoint);
+    @Override
+    public int getSkillMpCost() {
+        return 25;
     }
 
-    public static void main(String[] args)
-    {
-        Mage mage = new Mage("Wizard the Powerful");
-        GameCharacter enemy = new GameCharacter("Slime");
+    @Override
+    public int getSkillMaxCooldown() {
+        return 3;
+    }
 
-        mage.printStatus();
-        enemy.printStatus();
-        System.out.println();
+    @Override
+    public String useSkill(GameCharacter target) {
+        if (isSkillOnCooldown()) {
+            return getName() + "의 스킬이 쿨타임 중입니다. (남은 턴: " + getSkillCooldown() + ")";
+        }
+        if (getMagicPoint() < getSkillMpCost()) {
+            return "MP가 부족하여 " + getSkillName() + "을(를) 사용할 수 없습니다.";
+        }
 
-        mage.attack(enemy);
-        mage.castSpell(enemy);
+        setMagicPoint(getMagicPoint() - getSkillMpCost());
+        triggerCooldown();
 
-        mage.printStatus();
-        enemy.printStatus();
-        System.out.println();
+        int damage = 35;
+        target.setHealthPoint(Math.max(0, target.getHealthPoint() - damage));
+        return getName() + "의 " + getSkillName() + "! 화염 폭발로 " + target.getName() + "에게 " + damage + "의 마법 피해를 입혔습니다.";
     }
 }
